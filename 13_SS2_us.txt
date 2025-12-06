@@ -1,0 +1,43 @@
+Tên hệ thống: Quản lý giày dép
+Nhóm: 13
+Mã đề tài: SS2
+
+1. Mục tiêu hệ thống
+- Quản lý thông tin sản phẩm giày dép (mã, tên, giá, loại, số lượng, ...).
+- Hỗ trợ thêm, sửa, xóa, tìm kiếm sản phẩm.
+- Quản lý nhà cung cấp và khách hàng.
+- Quản lý tồn kho.
+- Hỗ trợ báo cáo thống kê doanh thu, hàng tồn.
+
+2. Các tác nhân (Actors)
+- Quản trị viên (Admin): quản lý toàn bộ hệ thống.
+- Nhân viên bán hàng: quản lý sản phẩm, tạo đơn hàng, xử lý giao dịch.
+- Khách hàng: xem sản phẩm, đặt hàng.
+- Nhà cung cấp: cung cấp giày dép cho cửa hàng.
+
+3. Các chức năng chính (Use case)
+3.1. Quản lý sản phẩm
+- Thêm, sửa, xóa sản phẩm.
+- Tìm kiếm sản phẩm theo tên, mã, loại.
+- Cập nhật tồn kho.
+
+3.2. Quản lý khách hàng
+- Thêm, sửa, xóa thông tin khách hàng.
+
+3.3. Quản lý nhà cung cấp
+- Thêm, sửa, xóa thông tin nhà cung cấp.
+
+3.4. Quản lý đơn hàng
+- Tạo đơn hàng mới.
+- Thêm, xóa sản phẩm trong đơn hàng.
+- Tính tổng giá trị đơn hàng.
+
+3.5. Báo cáo thống kê
+- Thống kê sản phẩm bán chạy.
+- Thống kê doanh thu theo ngày
+- Thống kê số lượng đơn hàng hôm nay, khách hàng mới
+
+4. Ràng buộc
+- Hệ thống phải dễ sử dụng, có giao diện trực quan.
+- Dữ liệu phải toàn vẹn, tránh trùng lặp.
+- Đáp ứng yêu cầu bảo mật (chỉ quản trị viên mới có thể phân quyền).

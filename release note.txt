@@ -1,0 +1,15 @@
+1. Thông tin sản phẩm
+
+Tên dự án: Ứng dụng quản lý cửa hàng giày dép
+Mục tiêu: Quản lý sản phẩm, nhà cung cấp, khách hàng, đơn hàng và tồn kho; hỗ trợ báo cáo doanh thu.
+Sản Phẩm được phát triển bới nhóm 13
+Ngôn ngữ & công nghệ:
+MySQL (CSDL shoe_shop)
+Ngôn ngữ lập trình: Java
+
+2. Tỉ lệ Đóng góp của các thành viên:                      
+Mai Văn Thoại 23CNTT1: 25%
+Phạm Hoàng Lĩnh 23CNTT1: 25%
+Nguyễn Anh Mạnh 23CNTT1: 16.67%
+Trần Quang Cầu 23CNTT1: 16.67%
+Trương Thị Yến Nhi 23CNTT1: 16.67%
