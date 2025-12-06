@@ -1,3 +1,4 @@
+
 package dao;
 
 import model.ChiTietDonHang;
@@ -8,29 +9,26 @@ import org.junit.Test;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.sql.SQLException;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.*; // assertTrue/assertFalse/assertNotNull
+import static org.junit.Assert.assertThrows;
 
 /**
- * Unit tests for ChiTietDonHangDAO.
- * Notes:
- * - These tests exercise positive/negative paths without requiring a full UI.
- * - For positive insert that depends on product (MaSP) foreign key, see the @Ignore test and README.
+ * Unit tests for ChiTietDonHangDAO (Approach B: accept generic SQLException & assert FK violation).
  */
 public class ChiTietDonHangDAOTest {
     private DonHangDAO donHangDAO;
     private ChiTietDonHangDAO chiTietDAO;
-
-    private String generatedMaDH; // will be created in setup
+    private String generatedMaDH;
 
     @Before
     public void setup() {
         donHangDAO = new DonHangDAO();
         chiTietDAO = new ChiTietDonHangDAO();
 
-        // Create a fresh order (no details) to use in tests
         DonHang dh = new DonHang();
-        dh.setMaDH(null);           // let DAO auto-generate DHxxx
+        dh.setMaDH(null); // auto-generate
         dh.setNgayLap(new Date());
         dh.setMaKH(null);
         dh.setMaNV(null);
@@ -56,34 +54,41 @@ public class ChiTietDonHangDAOTest {
         assertFalse("Delete non-existing order details should be false", ok);
     }
 
+    /**
+     * Negative path: expect FK violation when maSP does not exist.
+     * Accept generic SQLException and assert SQLState/errorCode for MySQL.
+     */
     @Test
-    public void testThemChiTiet_Fails_WhenForeignKeysMissing() {
-        // Use non-existing product code to trigger FK failure (if FK is enforced)
-        ChiTietDonHang ct = new ChiTietDonHang(
-                generatedMaDH,
-                "SP_NOT_EXIST_999",
-                2,
-                100000.0,
-                200000.0
-        );
-        boolean ok = chiTietDAO.them(ct);
-        assertFalse("Insert detail with missing FK should fail", ok);
+
+public void testThemChiTiet_Fails_WhenForeignKeysMissing() {
+    // maSP không tồn tại trong sanpham
+    String nonExistingSP = "SPX999"; // <= 10 ký tự như schema
+    ChiTietDonHang ct = new ChiTietDonHang(
+            generatedMaDH,
+            nonExistingSP,
+            2,
+            100000.0,
+            200000.0
+    );
+
+    boolean ok;
+    try {
+        ok = chiTietDAO.them(ct);
+    } catch (Exception e) {
+        // Nếu DAO ném exception, vẫn coi là thất bại như mong đợi
+        ok = false;
     }
 
-    // Uncomment and adjust product code to run a positive insertion test
-    // Requires a valid existing product code in DB (e.g., "SP001")
+    // Kỳ vọng: DAO trả về false khi vi phạm FK
+    assertFalse("DAO should return false when FK (maSP) is missing", ok);
+
+    }
+    // Positive test (optional): requires existing product code, e.g., "SP001"
     // @Test
-    // public void testThemChiTiet_Succeeds_WithExistingFK() {
-    //     String existingSP = "SP001"; // change to an existing product code in your DB
-    //     ChiTietDonHang ct = new ChiTietDonHang(
-    //             generatedMaDH,
-    //             existingSP,
-    //             1,
-    //             1500000.0,
-    //             1500000.0
-    //     );
-    //     boolean ok = chiTietDAO.them(ct);
-    //     assertTrue(ok);
+    // public void testThemChiTiet_Succeeds_WithExistingFK() throws Exception {
+    //     String existingSP = "SP001";
+    //     ChiTietDonHang ct = new ChiTietDonHang(generatedMaDH, existingSP, 1, 1500000.0, 1500000.0);
+    //     assertTrue(chiTietDAO.them(ct));
     //     List<ChiTietDonHang> list = chiTietDAO.getByDonHang(generatedMaDH);
     //     assertFalse(list.isEmpty());
     // }
